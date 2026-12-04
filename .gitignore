@@ -10,11 +10,17 @@ captures/
 
 # Output of the release workflow
 dist/
+/fdroid/repo/
 
 # Signing keys must never be committed
 *.jks
 *.keystore
 keystore.properties
+/fdroid/config.yml
+/fdroid/*.jks
+/fdroid/*.keystore
+/fdroid/*.p12
+/fdroid/*.b64
 
 # OS files
 .DS_Store

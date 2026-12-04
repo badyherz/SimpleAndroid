@@ -1,0 +1,18 @@
+Categories:
+  - Science & Education
+
+License: GPL-3.0-only
+
+AuthorName: badyherz
+Name: TravelLog Companion
+Summary: Collect ERICards and learn more about them.
+Description: |
+  WIP
+
+# WebSite: https://badyherz.github.io/SimpleAndroid/
+SourceCode: https://github.com/badyherz/SimpleAndroid/ERICards_Collector
+IssueTracker: https://github.com/badyherz/SimpleAndroid/issues
+
+# Nach Prüfung der veröffentlichten APK ergänzen:
+# AllowedAPKSigningKeys:
+#   - <LOWERCASE_SHA256_CERTIFICATE_FINGERPRINT_WITHOUT_COLONS>

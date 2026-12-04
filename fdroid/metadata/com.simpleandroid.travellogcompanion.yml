@@ -1,0 +1,18 @@
+Categories:
+  - Navigation
+
+License: GPL-3.0-only
+
+AuthorName: badyherz
+Name: TravelLog Companion
+Summary: Application for rating, organizing and keeping memories of places on your journeys.
+Description: |
+  WIP
+
+# WebSite: https://badyherz.github.io/SimpleAndroid/
+SourceCode: https://github.com/badyherz/SimpleAndroid/TravelLogCompanion
+IssueTracker: https://github.com/badyherz/SimpleAndroid/issues
+
+# Nach Prüfung der veröffentlichten APK ergänzen:
+# AllowedAPKSigningKeys:
+#   - <LOWERCASE_SHA256_CERTIFICATE_FINGERPRINT_WITHOUT_COLONS>

@@ -1,0 +1,18 @@
+Categories:
+  - Internet
+
+License: GPL-3.0-only
+
+AuthorName: badyherz
+Name: StreamBrowser
+Summary: An Android browser with an integrated media player for convenient playback of video content.
+Description: |
+  WIP
+
+# WebSite: https://badyherz.github.io/SimpleAndroid/
+SourceCode: https://github.com/badyherz/SimpleAndroid/StreamBrowser
+IssueTracker: https://github.com/badyherz/SimpleAndroid/issues
+
+# Nach Prüfung der veröffentlichten APK ergänzen:
+# AllowedAPKSigningKeys:
+#   - <LOWERCASE_SHA256_CERTIFICATE_FINGERPRINT_WITHOUT_COLONS>
