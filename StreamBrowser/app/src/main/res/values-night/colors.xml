@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Dark colors: same names as values/colors.xml -->
+<resources>
+    <color name="md_primary">#8FBBF2</color>
+    <color name="md_on_primary">#05274B</color>
+    <color name="md_primary_container">#194377</color>
+    <color name="md_on_primary_container">#D7E5F8</color>
+    <color name="md_secondary">#74D1A0</color>
+    <color name="md_on_secondary">#053823</color>
+    <color name="md_secondary_container">#1B5238</color>
+    <color name="md_on_secondary_container">#D3EBDD</color>
+    <color name="md_tertiary">#F0A8A8</color>
+    <color name="md_on_tertiary">#4A1414</color>
+    <color name="md_tertiary_container">#6B2B2B</color>
+    <color name="md_on_tertiary_container">#F7D9D9</color>
+    <color name="md_background">#0F1216</color>
+    <color name="md_surface">#171B21</color>
+    <color name="md_on_surface">#E3E6EB</color>
+    <color name="md_surface_variant">#2A3038</color>
+    <color name="md_on_surface_variant">#BCC3CE</color>
+    <color name="md_surface_container_lowest">#0B0E12</color>
+    <color name="md_surface_container_low">#14181D</color>
+    <color name="md_surface_container">#1B2027</color>
+    <color name="md_surface_container_high">#232830</color>
+    <color name="md_surface_container_highest">#2A3038</color>
+    <color name="md_outline">#8A929E</color>
+    <color name="md_outline_variant">#3A414B</color>
+    <color name="md_error">#F2A3A1</color>
+    <color name="md_on_error">#4A0F0F</color>
+    <color name="md_error_container">#6B2523</color>
+    <color name="md_on_error_container">#FADADA</color>
+</resources>

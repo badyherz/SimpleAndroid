@@ -1,0 +1,28 @@
+StreamBrowser
+Copyright 2026 the StreamBrowser contributors
+
+This product is a modified version of StreamBrowser by nhcodes
+(https://github.com/nhcodes/StreamBrowser). The original author is credited in
+the About section of the app.
+
+The source code of this version is licensed under the Apache License, Version 2.0
+(see the file LICENSE). The following components are not part of it. Each one is
+distributed under its own license.
+
+Apache License 2.0 (https://www.apache.org/licenses/LICENSE-2.0)
+  - AndroidX: AppCompat, Fragment, Activity, Lifecycle, RecyclerView, Room, WebKit
+    (Copyright The Android Open Source Project)
+  - Jetpack Media3: ExoPlayer, HLS, DASH, UI (Copyright The Android Open Source Project)
+  - Material Components for Android (Copyright The Material Components for Android authors)
+
+Proprietary, not open source
+  - Google Play services Cast framework (com.google.android.gms:play-services-cast-framework).
+    Used under the Android Software Development Kit License, the Google APIs Terms of Service and the
+    Google Cast SDK Additional Developer Terms of Service
+    (https://developers.google.com/cast/docs/terms). It is only loaded from Google's Maven repository when
+    the app is built and is not covered by the Apache License of this project. Casting is optional: the app
+    works without it on a phone that has no Google Play services.
+
+Block lists
+  - The app downloads block lists from addresses the user adds. They are not part of the app and keep
+    their own licenses. The short built-in list of ad servers contains host names only.

@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/activity_player_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@android:color/black">
+
+    <!-- blurred copy of the video (only used by the "blurred" background) -->
+    <ImageView
+        android:id="@+id/activity_player_blur"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:importantForAccessibility="no"
+        android:scaleType="centerCrop"
+        android:visibility="gone" />
+
+    <com.simpleandroid.streambrowser.screens.player.PlayerGestureLayout
+        android:id="@+id/activity_player_gestures"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <androidx.media3.ui.PlayerView
+            android:id="@+id/activity_player_video"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@android:color/transparent"
+            app:resize_mode="fit"
+            app:show_next_button="false"
+            app:show_previous_button="false"
+            app:surface_type="texture_view"
+            app:use_controller="true" />
+
+    </com.simpleandroid.streambrowser.screens.player.PlayerGestureLayout>
+
+    <TextView
+        android:id="@+id/activity_player_banner"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top|center_horizontal"
+        android:layout_marginTop="24dp"
+        android:background="@drawable/bg_banner"
+        android:maxWidth="420dp"
+        android:paddingHorizontal="16dp"
+        android:paddingVertical="10dp"
+        android:textAppearance="@style/TextAppearance.App.Banner"
+        android:textColor="@android:color/white"
+        android:visibility="gone" />
+
+    <include
+        android:id="@+id/activity_player_settings"
+        layout="@layout/view_player_settings" />
+
+</FrameLayout>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android's automatic backup (Google account) keeps only the small data files: entries, wishlist, rankings,
+     settings and added languages. Pictures and flag icons are left out on purpose, so the backup stays small and
+     is never refused for being too large. Device-to-device transfer moves everything except the app's own backups.
+     Backup copies in a folder chosen by the user are made by the app itself and are not part of this. -->
+<data-extraction-rules>
+    <cloud-backup>
+        <include domain="file" path="TravelLogCompanion/travel_log_data.json" />
+        <include domain="file" path="TravelLogCompanion/config.json" />
+        <include domain="file" path="TravelLogCompanion/languages.json" />
+    </cloud-backup>
+    <device-transfer>
+        <include domain="file" path="TravelLogCompanion" />
+        <exclude domain="file" path="TravelLogCompanion/backups" />
+        <exclude domain="file" path="TravelLogCompanion/staging" />
+    </device-transfer>
+</data-extraction-rules>

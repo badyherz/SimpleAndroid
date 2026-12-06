@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/activity_main_content"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="?android:attr/colorBackground">
+
+    <androidx.coordinatorlayout.widget.CoordinatorLayout
+        android:id="@+id/activity_main_layout_root"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_above="@id/activity_main_navigation_bottom">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical">
+
+            <androidx.fragment.app.FragmentContainerView
+                android:id="@+id/activity_main_fragment_browser"
+                android:name="com.simpleandroid.streambrowser.screens.browser.BrowserFragment"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1" />
+
+            <!-- The Cast mini controller reads its settings in onInflate(): it must be part of the layout,
+                 adding it from code crashes. It hides itself when nothing is cast (or when Cast is missing). -->
+            <androidx.fragment.app.FragmentContainerView
+                android:id="@+id/activity_main_container_minicontroller"
+                android:name="com.simpleandroid.streambrowser.screens.cast.CastMiniControllerFragment"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:castShowImageThumbnail="false" />
+
+        </LinearLayout>
+
+        <!-- catches taps above the open sheet (closes it) -->
+        <View
+            android:id="@+id/activity_main_sheet_scrim"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="#33000000"
+            android:clickable="true"
+            android:focusable="false"
+            android:importantForAccessibility="no"
+            android:visibility="gone" />
+
+        <include layout="@layout/fragment_sheet" />
+
+    </androidx.coordinatorlayout.widget.CoordinatorLayout>
+
+    <com.google.android.material.bottomnavigation.BottomNavigationView
+        android:id="@+id/activity_main_navigation_bottom"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_alignParentBottom="true"
+        app:labelVisibilityMode="labeled"
+        app:menu="@menu/navigation_main" />
+
+    <com.google.android.material.floatingactionbutton.FloatingActionButton
+        android:id="@+id/activity_main_button_streams"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignParentBottom="true"
+        android:layout_centerHorizontal="true"
+        android:layout_marginBottom="18dp"
+        android:contentDescription="@string/navigation_title_streams"
+        android:src="@drawable/icon_streams"
+        app:elevation="2dp"
+        app:shapeAppearanceOverlay="@style/ShapeAppearance.App.Corner.Small" />
+
+</RelativeLayout>

@@ -1,0 +1,208 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <string name="app_name" translatable="false">StreamBrowser</string>
+
+
+    <!-- navigation -->
+    <string name="navigation_title_streams">Streams</string>
+    <string name="navigation_title_bookmarks">Bookmarks</string>
+    <string name="navigation_title_history">History</string>
+    <string name="navigation_title_customize">Customize</string>
+    <string name="navigation_title_settings">Settings</string>
+    <string name="navigation_title_cast">Cast</string>
+
+    <plurals name="streams_found">
+        <item quantity="one">%d stream found</item>
+        <item quantity="other">%d streams found</item>
+    </plurals>
+
+    <!-- generic -->
+    <string name="dialog_create">Create</string>
+    <string name="dialog_save">Save</string>
+    <string name="dialog_clear">Clear</string>
+    <string name="snackbar_undo">Undo</string>
+    <string name="toast_close_app">Press back again to close the app</string>
+    <string name="unit_seconds">%d s</string>
+
+    <!-- browser -->
+    <string name="fragment_browser_hint_url">Search or enter address</string>
+    <string name="fragment_browser_back">Back</string>
+    <string name="fragment_browser_home">Home (search)</string>
+    <string name="fragment_browser_reload">Reload</string>
+    <string name="snackbar_no_previous_page">No previous page</string>
+    <string name="snackbar_redirect_message">Redirect to %1$s blocked</string>
+    <string name="snackbar_redirect_action">Open</string>
+    <string name="snackbar_blocked_address">Blocked a link to another app (%1$s)</string>
+    <string name="snackbar_browser_crashed">The web view ran out of memory and was restarted</string>
+
+    <!-- streams -->
+    <string name="fragment_streams_local_file">Local file</string>
+    <string name="fragment_streams_empty">No streams found on this page yet.\nPlay a video on the page and it shows up here.</string>
+    <string name="fragment_stream_info_title">Stream</string>
+    <string name="fragment_stream_info_action_resolutions">Quality</string>
+    <string name="fragment_stream_info_action_share">Share</string>
+    <string name="fragment_stream_info_action_cast">Cast</string>
+    <string name="fragment_stream_info_action_play">Play</string>
+
+    <!-- cast -->
+    <string name="cast_session_starting">Connecting to the device…</string>
+    <string name="cast_playback_requested">Starting playback…</string>
+    <string name="cast_unavailable">Casting is not available on this device (Google Play services are missing)</string>
+    <string name="cast_not_connected">Not connected to a Cast device</string>
+    <string name="snackbar_play_error_message">Could not play on the device:\n%1$s</string>
+    <string name="proxy_notification_channel">Cast proxy</string>
+    <string name="proxy_notification_text">Sending the video to your Cast device (%1$s)</string>
+
+    <!-- bookmarks -->
+    <string name="bookmarks_empty">No bookmarks yet.\nOpen a page and tap + to save it. Press and hold a bookmark to drag it into a folder.</string>
+    <string name="bookmarks_folder_empty">This folder is empty.\nDrag bookmarks onto the folder to add them.</string>
+    <string name="bookmarks_main_list">Main list</string>
+    <string name="bookmarks_folder_back_hint">Drop a bookmark here to move it out of the folder</string>
+    <string name="bookmarks_add">Add current page</string>
+    <string name="bookmarks_new_folder">New folder</string>
+    <string name="bookmarks_menu_edit">Edit</string>
+    <string name="bookmarks_menu_delete">Delete</string>
+    <string name="bookmarks_menu_rename">Rename</string>
+    <string name="bookmarks_menu_delete_folder">Delete folder</string>
+    <plurals name="bookmarks_folder_count">
+        <item quantity="one">%d bookmark</item>
+        <item quantity="other">%d bookmarks</item>
+    </plurals>
+    <string name="dialog_folder_new_title">New folder</string>
+    <string name="dialog_folder_rename_title">Rename folder</string>
+    <string name="dialog_folder_hint">Folder name</string>
+    <string name="dialog_folder_delete_title">Delete folder?</string>
+    <plurals name="dialog_folder_delete_message">
+        <item quantity="one">“%1$s” will be deleted. Its %2$d bookmark moves to the main list.</item>
+        <item quantity="other">“%1$s” will be deleted. Its %2$d bookmarks move to the main list.</item>
+    </plurals>
+    <string name="snackbar_bookmark_added">Bookmark added</string>
+    <string name="snackbar_bookmark_exists">This page is already bookmarked</string>
+    <string name="snackbar_bookmark_removed">Bookmark removed</string>
+    <string name="snackbar_bookmark_moved">Moved to “%1$s”</string>
+    <string name="snackbar_no_website_loaded">No web page is loaded</string>
+
+    <string name="fragment_bookmark_edit_title">Edit bookmark</string>
+    <string name="fragment_bookmark_edit_hint_title">Title</string>
+    <string name="fragment_bookmark_edit_hint_url">Address</string>
+    <string name="fragment_bookmark_edit_hint_folder">Folder</string>
+    <string name="fragment_bookmark_edit_error_url">Enter an address</string>
+    <string name="fragment_bookmark_edit_remove">Remove</string>
+    <string name="fragment_bookmark_edit_save">Save</string>
+
+    <!-- history -->
+    <string name="history_search_hint">Search history</string>
+    <string name="history_empty">Nothing played yet.\nStreams you play show up here.</string>
+    <string name="history_no_results">No results for “%1$s”</string>
+    <string name="history_menu_open_source">Open source page</string>
+    <string name="history_menu_remove">Remove from history</string>
+    <string name="history_clear">Clear history</string>
+    <string name="dialog_history_clear_title">Clear history?</string>
+    <string name="dialog_history_clear_message">The whole stream history will be deleted, including the saved playback positions. This cannot be undone.</string>
+    <string name="dialog_history_clear_positive">Clear history</string>
+    <string name="card_history_source">From %1$s</string>
+    <string name="card_history_file">File: %1$s</string>
+    <string name="card_history_local_file">local file</string>
+    <string name="card_history_live">LIVE</string>
+    <string name="card_history_time_of">%1$s / %2$s</string>
+
+    <!-- settings -->
+    <string name="settings_section_browser">Browser</string>
+    <string name="settings_desktop_mode">Desktop mode</string>
+    <string name="settings_search_engine">Search engine</string>
+    <string name="settings_block_ads">Block ads and trackers</string>
+    <string name="settings_block_ads_note">Stops pages from loading content from known advertising and tracking servers, and drops pop-ups that open one of them. The list is built into the app and is short, so some ads can still appear. Reload the page after changing this.</string>
+    <string name="settings_block_redirects">Block redirects</string>
+    <string name="settings_show_redirect_messages">Show a message when a redirect is blocked</string>
+    <string name="settings_redirects_note">Pages that send you to another website on their own (ads, pop-ups) are blocked. Links on search result pages always work.</string>
+    <string name="settings_section_blocklists">Block lists</string>
+    <string name="settings_blocklist_add">Add a block list</string>
+    <string name="settings_blocklists_note">Add the web address of a block list (a text file with host names: hosts, AdBlock or plain domain format) to block more. The list is downloaded once and kept on this device; tap it to update or remove it. Only host names are used, and only while “Block ads and trackers” is on. Reload the page after a change. Very long lists can block sites you want to use: if a page breaks, remove the list again.</string>
+    <string name="blocklist_summary">%1$s · %2$s domains · updated %3$s</string>
+    <string name="blocklist_update">Update</string>
+    <string name="blocklist_remove">Remove</string>
+    <string name="blocklist_working">Downloading the block list…</string>
+    <string name="blocklist_added">Added “%1$s” (%2$s domains)</string>
+    <string name="blocklist_updated">Updated “%1$s” (%2$s domains)</string>
+    <string name="blocklist_removed">Removed “%1$s”</string>
+    <string name="blocklist_error_address">Enter a web address that starts with http:// or https://</string>
+    <string name="blocklist_error_too_many">You can add up to %1$d block lists. Remove one first.</string>
+    <string name="blocklist_error_download">Could not download the list (%1$s)</string>
+    <string name="blocklist_error_too_large">The list is too large</string>
+    <string name="blocklist_error_not_a_list">No host names found. The address has to lead to the text file of a list (hosts, AdBlock or domain list), not to a web page.</string>
+    <string name="blocklist_error_storage">Could not save the list on this device</string>
+    <string name="dialog_blocklist_add_title">Add a block list</string>
+    <string name="dialog_blocklist_add_hint">Address of the list (https://…)</string>
+    <string name="dialog_blocklist_remove_title">Remove block list?</string>
+    <string name="dialog_blocklist_remove_message">“%1$s” will be removed from this device.</string>
+    <string name="dialog_add">Add</string>
+    <string name="settings_section_playback">Playback</string>
+    <string name="settings_resume_playback">Continue where you stopped</string>
+    <string name="settings_resume_note">When you open a video again, it continues at the position where you left it.</string>
+    <string name="settings_section_cast">Cast</string>
+    <string name="settings_use_proxy">Retry through the proxy</string>
+    <string name="settings_proxy_note">Some websites only deliver videos to the phone that is logged in. If casting fails, the app sends the video to the Cast device itself.</string>
+    <string name="settings_section_data">Data</string>
+    <string name="settings_clear_site_data">Clear cookies and site data</string>
+    <string name="settings_clear_site_data_summary">Signs you out of all websites</string>
+    <string name="dialog_site_data_title">Clear cookies and site data?</string>
+    <string name="dialog_site_data_message">You will be signed out of all websites.</string>
+    <string name="settings_site_data_cleared">Cookies and site data cleared</string>
+    <string name="settings_section_about">About</string>
+    <string name="settings_version">Version %1$s</string>
+    <string name="settings_part_of">Part of SimpleAndroid</string>
+    <string name="settings_based_on">Based on StreamBrowser by nhcodes</string>
+
+    <!-- customize -->
+    <string name="customize_section_app">App</string>
+    <string name="customize_theme">Theme</string>
+    <string name="theme_system">Follow system</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+    <string name="customize_section_player_background">Player background</string>
+    <string name="customize_background">Background behind the video</string>
+    <string name="customize_background_color">Background color</string>
+    <string name="customize_background_note">Shown where the video does not fill the screen. Spread two fingers on the video to fill the screen and to zoom, pinch to go back.</string>
+    <string name="background_black">Black</string>
+    <string name="background_oled">OLED black (pixels off)</string>
+    <string name="background_blur">Blurred video</string>
+    <string name="background_color">Color</string>
+    <string name="customize_section_player_controls">Player controls</string>
+    <string name="customize_skip_time">Skip interval</string>
+    <string name="customize_skip_note">The skip interval of the Cast notification changes after restarting the app.</string>
+    <string name="customize_controls_timeout">Hide controls after</string>
+    <string name="customize_scrub_preview">Preview frames while seeking</string>
+    <string name="customize_scrub_preview_note">Shows a small picture above the seek bar. It loads a little extra data.</string>
+    <string name="customize_section_subtitles">Subtitles</string>
+    <string name="customize_subtitle_size">Subtitle size</string>
+    <string name="subtitle_size_small">Small</string>
+    <string name="subtitle_size_medium">Medium</string>
+    <string name="subtitle_size_large">Large</string>
+    <string name="subtitle_size_xlarge">Extra large</string>
+    <string name="dialog_color_title">Background color</string>
+
+    <!-- player -->
+    <string name="player_settings_title">Player settings</string>
+    <string name="player_settings_speed">Playback speed</string>
+    <string name="player_settings_quality">Quality</string>
+    <string name="player_settings_audio">Audio</string>
+    <string name="player_settings_subtitles">Subtitles</string>
+    <string name="player_settings_background">Background</string>
+    <string name="player_settings_scrub_preview">Preview frames while seeking</string>
+    <string name="player_settings_reset_zoom">Reset zoom</string>
+    <string name="player_settings_auto">Auto</string>
+    <string name="player_settings_off">Off</string>
+    <string name="player_settings_track">Track %1$d</string>
+    <string name="player_settings_back">Back</string>
+    <string name="player_settings_close">Close</string>
+    <string name="player_resumed_short">Continued at %1$s</string>
+    <string name="player_start_over">Start over</string>
+    <string name="player_resumed">Continued at %1$s · tap to start over</string>
+    <string name="player_error">Playback error (%1$s) · tap to retry</string>
+    <string name="player_error_gone">This stream is no longer available (its link has probably expired). Open the web page again to find it anew.</string>
+    <string name="stream_gone_message">This stream is no longer available. Its link has probably expired: open the web page again to find the stream anew.</string>
+    <string name="stream_gone_open_page">Open page</string>
+    <string name="player_error_decoder">The video decoder of this device failed (%1$s) · tap to retry</string>
+
+</resources>

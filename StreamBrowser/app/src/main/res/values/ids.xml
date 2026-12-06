@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- view tag key used by ImageUtils -->
+    <item name="tag_image_url" type="id" />
+</resources>

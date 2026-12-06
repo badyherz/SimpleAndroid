@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Light colors. Same palette as the other SimpleAndroid apps (blue, green, red brand colors). Dark values: values-night/colors.xml -->
+<resources>
+    <color name="brand_blue">#1B5FA8</color>
+    <color name="brand_green">#3A8B63</color>
+    <color name="brand_red">#C55E5E</color>
+
+    <color name="md_primary">#1B5FA8</color>
+    <color name="md_on_primary">#FFFFFF</color>
+    <color name="md_primary_container">#D7E5F8</color>
+    <color name="md_on_primary_container">#0A2A4E</color>
+    <color name="md_secondary">#3A8B63</color>
+    <color name="md_on_secondary">#FFFFFF</color>
+    <color name="md_secondary_container">#D3EBDD</color>
+    <color name="md_on_secondary_container">#0B3A24</color>
+    <color name="md_tertiary">#C55E5E</color>
+    <color name="md_on_tertiary">#FFFFFF</color>
+    <color name="md_tertiary_container">#F7D9D9</color>
+    <color name="md_on_tertiary_container">#4A1414</color>
+    <color name="md_background">#F3F5F8</color>
+    <color name="md_surface">#FFFFFF</color>
+    <color name="md_on_surface">#1A1C20</color>
+    <color name="md_surface_variant">#E3E7EE</color>
+    <color name="md_on_surface_variant">#454B55</color>
+    <color name="md_surface_container_lowest">#FFFFFF</color>
+    <color name="md_surface_container_low">#F8F9FB</color>
+    <color name="md_surface_container">#F0F2F6</color>
+    <color name="md_surface_container_high">#E9ECF1</color>
+    <color name="md_surface_container_highest">#E3E7EE</color>
+    <color name="md_outline">#7C8491</color>
+    <color name="md_outline_variant">#C9CED8</color>
+    <color name="md_error">#B3403F</color>
+    <color name="md_on_error">#FFFFFF</color>
+    <color name="md_error_container">#FADADA</color>
+    <color name="md_on_error_container">#5A1313</color>
+
+    <color name="launcher_background">#1B5FA8</color>
+    <color name="launcher_foreground">#FFFFFF</color>
+    <color name="player_scrim">#99000000</color>
+</resources>
