@@ -6,13 +6,14 @@ License: GPL-3.0-only
 AuthorName: badyherz
 Name: TravelLog Companion
 Summary: Collect ERICards and learn more about them.
-Description: |
-  WIP
-
+Description:
+  An Android app to look up and collect ERICards (emergency response cards for dangerous goods), UN numbers, ADR classes and GHS hazard and precautionary statements, and to keep track of what you have seen.
+  Works completely offline. The app asks for no permissions and has no internet access.
+  The app contains no ERICards database. Open **Settings > Update Database...** (or tap *Load Database...* on the first screen) and choose a database file. A pre-compiled file can be found on my GitHub.
+  
 # WebSite: https://badyherz.github.io/SimpleAndroid/
 SourceCode: https://github.com/badyherz/SimpleAndroid/ERICards_Collector
 IssueTracker: https://github.com/badyherz/SimpleAndroid/issues
 
-# Nach Prüfung der veröffentlichten APK ergänzen:
-# AllowedAPKSigningKeys:
-#   - <LOWERCASE_SHA256_CERTIFICATE_FINGERPRINT_WITHOUT_COLONS>
+AllowedAPKSigningKeys:
+   - bb7ca24e110aff47f2bc3ac34c055f6e0e1fc4f1fd0022826e98509e1ba6e6b5

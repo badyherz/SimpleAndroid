@@ -62,4 +62,4 @@ All information that is found in the database files can be found at https://www.
 
 ## License
 
-Free software under the GNU General Public License v3.0. See [LICENSE](../LICENSE).
+Free software under the GNU General Public License v3.0. See [LICENSE](../LICENSE) - GPL-3.0-only.
