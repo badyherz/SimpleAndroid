@@ -15,6 +15,5 @@ Description:
 SourceCode: https://github.com/badyherz/SimpleAndroid/TravelLogCompanion
 IssueTracker: https://github.com/badyherz/SimpleAndroid/issues
 
-# Nach Prüfung der veröffentlichten APK ergänzen:
-# AllowedAPKSigningKeys:
-#   - <LOWERCASE_SHA256_CERTIFICATE_FINGERPRINT_WITHOUT_COLONS>
+ AllowedAPKSigningKeys:
+   - bb7ca24e110aff47f2bc3ac34c055f6e0e1fc4f1fd0022826e98509e1ba6e6b5
