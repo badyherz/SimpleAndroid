@@ -1,0 +1,290 @@
+name: Build and deploy F-Droid repository
+
+on:
+  repository_dispatch:
+    types: [fdroid-update]
+  workflow_dispatch:
+  schedule:
+    - cron: "17 4 * * *"
+  push:
+    branches: [main]
+    paths:
+      - "fdroid/config.yml.template"
+      - "fdroid/config/**"
+      - "fdroid/metadata/**"
+      - "fdroid/assets/**"
+      - "fdroid/simpleandroid.png"
+      - "website/**"
+      - ".github/workflows/fdroid-repository.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: simpleandroid-fdroid-repository
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    env:
+      GH_TOKEN: ${{ github.token }}
+      FDROID_KEYSTOREPASS: ${{ secrets.FDROID_KEYSTOREPASS }}
+      FDROID_KEYPASS: ${{ secrets.FDROID_KEYPASS }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Set up Java
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Set up Android SDK command-line tools
+        uses: android-actions/setup-android@v4
+
+      - name: Install Android Build Tools
+        shell: bash
+        run: |
+          set -euo pipefail
+          SDK_ROOT="${ANDROID_SDK_ROOT:-$HOME/.android/sdk}"
+          sdkmanager --sdk_root="$SDK_ROOT" "build-tools;35.0.0"
+          echo "ANDROID_HOME=$SDK_ROOT" >> "$GITHUB_ENV"
+          echo "ANDROID_SDK_ROOT=$SDK_ROOT" >> "$GITHUB_ENV"
+          echo "$SDK_ROOT/build-tools/35.0.0" >> "$GITHUB_PATH"
+
+      - name: Install fdroidserver
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m venv "$RUNNER_TEMP/fdroid-venv"
+          "$RUNNER_TEMP/fdroid-venv/bin/python" -m pip install --upgrade pip
+          "$RUNNER_TEMP/fdroid-venv/bin/python" -m pip install "fdroidserver==2.4.6"
+          echo "$RUNNER_TEMP/fdroid-venv/bin" >> "$GITHUB_PATH"
+
+      - name: Restore private F-Droid configuration and keystore
+        working-directory: fdroid
+        env:
+          FDROID_KEYSTORE_BASE64: ${{ secrets.FDROID_KEYSTORE_BASE64 }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          : "${FDROID_KEYSTORE_BASE64:?Missing secret FDROID_KEYSTORE_BASE64}"
+          : "${FDROID_KEYSTOREPASS:?Missing secret FDROID_KEYSTOREPASS}"
+          : "${FDROID_KEYPASS:?Missing secret FDROID_KEYPASS}"
+          test -s config.yml.template
+          cp config.yml.template config.yml
+          printf '%s' "$FDROID_KEYSTORE_BASE64" | base64 --decode > keystore.p12
+          test -s keystore.p12
+          chmod 600 config.yml keystore.p12
+
+      - name: Download and validate latest stable APKs
+        working-directory: fdroid
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          mkdir -p repo
+          find repo -maxdepth 1 -type f -name '*.apk' -delete
+
+          download_latest_app() {
+            local package_id="$1"
+            local tag_prefix="$2"
+            local asset_prefix="$3"
+            local download_dir="$RUNNER_TEMP/releases/$package_id"
+            mkdir -p "$download_dir"
+
+            local tag
+            tag="$(gh release list \
+              --repo "$GITHUB_REPOSITORY" \
+              --limit 100 \
+              --json tagName,isDraft,isPrerelease,publishedAt \
+              | jq -r --arg prefix "$tag_prefix" '
+                  [ .[]
+                    | select(.isDraft == false and .isPrerelease == false)
+                    | select(.tagName | startswith($prefix))
+                  ]
+                  | sort_by(.publishedAt)
+                  | last
+                  | .tagName // empty
+                ')"
+
+            if [[ -z "$tag" ]]; then
+              echo "::notice::No stable GitHub Release found yet for $package_id; skipping it."
+              return 0
+            fi
+
+            echo "Selected release for $package_id: $tag"
+            gh release download "$tag" \
+              --repo "$GITHUB_REPOSITORY" \
+              --dir "$download_dir"
+
+            shopt -s nullglob
+            local apks=( "$download_dir"/"${asset_prefix}"*.apk )
+            if [[ "${#apks[@]}" -ne 1 ]]; then
+              echo "::error::Expected exactly one APK for $package_id in release $tag. Found ${#apks[@]}."
+              find "$download_dir" -maxdepth 1 -type f -printf '%f\n'
+              return 1
+            fi
+
+            local apk="${apks[0]}"
+            local checksum="${apk}.sha256"
+            if [[ ! -f "$checksum" ]]; then
+              echo "::error::Checksum asset is missing: $(basename "$checksum")"
+              return 1
+            fi
+
+            (cd "$download_dir" && sha256sum --check "$(basename "$checksum")")
+
+            local summary
+            summary="$(apkanalyzer apk summary "$apk")"
+            local actual_package version_code version_name
+            read -r actual_package version_code version_name <<< "$summary"
+
+            if [[ "$actual_package" != "$package_id" ]]; then
+              echo "::error::Wrong package ID. Expected $package_id, found $actual_package."
+              return 1
+            fi
+
+            if ! [[ "$version_code" =~ ^[0-9]+$ ]]; then
+              echo "::error::Invalid versionCode in $apk: $version_code"
+              return 1
+            fi
+
+            local expected_version="${tag#"$tag_prefix"}"
+            if [[ "$version_name" != "$expected_version" ]]; then
+              echo "::error::Tag version ($expected_version) does not match APK versionName ($version_name)."
+              return 1
+            fi
+
+            local debuggable
+            debuggable="$(apkanalyzer manifest debuggable "$apk")"
+            if [[ "$debuggable" == "true" ]]; then
+              echo "::error::Refusing to publish a debuggable APK: $apk"
+              return 1
+            fi
+
+            local actual_fingerprint expected_fingerprint
+            actual_fingerprint="$(apksigner verify --print-certs "$apk" \
+              | sed -n 's/.*certificate SHA-256 digest: //p' \
+              | head -n 1 \
+              | tr -d ':' \
+              | tr '[:upper:]' '[:lower:]')"
+
+            expected_fingerprint="$(awk '
+              /^AllowedAPKSigningKeys:/ { in_list=1; next }
+              in_list && /^[^[:space:]]/ { exit }
+              in_list && /^[[:space:]]*-/ {
+                sub(/^[[:space:]]*-[[:space:]]*/, "")
+                print
+                exit
+              }
+            ' "metadata/${package_id}.yml" | tr -d ':' | tr '[:upper:]' '[:lower:]')"
+
+            if [[ -z "$actual_fingerprint" || -z "$expected_fingerprint" || "$actual_fingerprint" != "$expected_fingerprint" ]]; then
+              echo "::error::APK signing certificate does not match AllowedAPKSigningKeys for $package_id."
+              return 1
+            fi
+
+            local destination="repo/${package_id}_${version_code}.apk"
+            cp "$apk" "$destination"
+            echo "Prepared $destination (versionName=$version_name, versionCode=$version_code)."
+          }
+
+          download_latest_app \
+            "com.simpleandroid.travellogcompanion" \
+            "TravelLog-Companion-v" \
+            "TravelLog-Companion-"
+
+          download_latest_app \
+            "com.simpleandroid.streambrowser" \
+            "StreamBrowser-v" \
+            "StreamBrowser-"
+
+          download_latest_app \
+            "com.simpleandroid.ericardscollector" \
+            "ERICards-Collector-v" \
+            "ERICards-Collector-"
+
+          apk_count="$(find repo -maxdepth 1 -type f -name '*.apk' | wc -l)"
+          if [[ "$apk_count" -lt 1 ]]; then
+            echo "::error::No APKs were collected. Publish at least one stable release first."
+            exit 1
+          fi
+
+      - name: Copy app icons and screenshots into the F-Droid repo
+        working-directory: fdroid
+        shell: bash
+        run: |
+          set -euo pipefail
+          for package_id in \
+            com.simpleandroid.travellogcompanion \
+            com.simpleandroid.streambrowser \
+            com.simpleandroid.ericardscollector
+          do
+            source_dir="assets/$package_id/en-US"
+            target_dir="repo/$package_id/en-US"
+            if [[ -d "$source_dir" ]]; then
+              mkdir -p "$target_dir"
+              cp -a "$source_dir/." "$target_dir/"
+            fi
+          done
+
+      - name: Lint F-Droid metadata
+        working-directory: fdroid
+        run: |
+          fdroid lint com.simpleandroid.travellogcompanion
+          fdroid lint com.simpleandroid.streambrowser
+          fdroid lint com.simpleandroid.ericardscollector
+
+      - name: Generate and sign F-Droid repository index
+        working-directory: fdroid
+        run: fdroid update
+
+      - name: Check generated repository
+        working-directory: fdroid
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -s repo/index-v2.jar
+          test -s repo/index-v2.json
+          test -s repo/icons/simpleandroid.png
+          echo "Prepared APK files:"
+          find repo -maxdepth 1 -type f -name '*.apk' -printf '%f\n' | sort
+          echo "Generated repository files:"
+          find repo -maxdepth 2 -type f -printf '%P\n' | sort
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Assemble public website and F-Droid repository
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -s website/index.html
+          rm -rf "$RUNNER_TEMP/pages"
+          mkdir -p "$RUNNER_TEMP/pages"
+          cp -a website/. "$RUNNER_TEMP/pages/"
+          mkdir -p "$RUNNER_TEMP/pages/fdroid"
+          cp -a fdroid/repo "$RUNNER_TEMP/pages/fdroid/repo"
+          echo "Only website/ and fdroid/repo/ are included in the public Pages artifact."
+
+      - name: Upload GitHub Pages artifact
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: ${{ runner.temp }}/pages
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

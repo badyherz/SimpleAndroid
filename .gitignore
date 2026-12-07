@@ -11,6 +11,7 @@ captures/
 # Output of the release workflow
 dist/
 /fdroid/repo/
+/fdroid/tmp/
 
 # Signing keys must never be committed
 *.jks

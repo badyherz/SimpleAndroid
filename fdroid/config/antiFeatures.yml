@@ -1,0 +1,3 @@
+NonFreeDep:
+  name: Non-Free Dependencies
+  description: This app depends on other non-free applications

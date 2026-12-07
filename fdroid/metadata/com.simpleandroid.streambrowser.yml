@@ -1,16 +1,15 @@
 Categories:
-  - Internet
+  - Browser
+  - Online Media Player
 AntiFeatures:
   - NonFreeDep
-  - Tracking
-
 License: Apache-2.0
-
 AuthorName: badyherz
+AuthorEmail: coding.affair773@passinbox.com
 Name: StreamBrowser
-Summary: An Android browser with an integrated media player for convenient playback of video content.
-Description:
-  A small browser that finds the video streams of a web page. Play them in the full screen player, cast them to a Chromecast, or share the link. Bookmarks with folders, a searchable history, and a player that continues where you stopped.
+Summary: Browse the web and play detected video streams in one player
+Description: |
+  A lightweight browser that finds the video streams of a web page. Play them in the full screen player, cast them to a Chromecast, or share the link. Bookmarks with folders, a searchable history, and a player that continues where you stopped.
   Needs internet access (it is a browser) and starts a notification-only service while it sends a video to a Cast device.
   Bookmarks, folders, history and settings are stored in the app's private storage and are included in Android's backup. Uninstalling the app deletes them.
 
@@ -18,5 +17,5 @@ Description:
 SourceCode: https://github.com/badyherz/SimpleAndroid/StreamBrowser
 IssueTracker: https://github.com/badyherz/SimpleAndroid/issues
 
- AllowedAPKSigningKeys:
-   - bb7ca24e110aff47f2bc3ac34c055f6e0e1fc4f1fd0022826e98509e1ba6e6b5
+AllowedAPKSigningKeys:
+  - bb7ca24e110aff47f2bc3ac34c055f6e0e1fc4f1fd0022826e98509e1ba6e6b5

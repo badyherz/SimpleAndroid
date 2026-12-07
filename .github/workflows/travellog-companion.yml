@@ -133,3 +133,12 @@ jobs:
 
             Your data stays on the phone. Use **Settings > Backup** to keep a copy in a folder you choose.
             The `.sha256` file lets you check that the download is intact.
+
+      - name: Trigger F-Droid repository refresh
+        if: steps.version.outputs.is_release == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api --method POST \
+            "repos/${GITHUB_REPOSITORY}/dispatches" \
+            -f event_type=fdroid-update

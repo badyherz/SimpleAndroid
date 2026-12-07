@@ -1,12 +1,11 @@
 Categories:
-  - Navigation
-
+  - Writing
 License: GPL-3.0-only
-
 AuthorName: badyherz
+AuthorEmail: coding.affair773@passinbox.com
 Name: TravelLog Companion
-Summary: Application for rating, organizing and keeping memories of places on your journeys.
-Description:
+Summary: Rate places, save photos and remember your journeys
+Description: |
   An Android app to rate the places you have visited: seven ratings from 0 to 10, a verdict (Good, OK or Bad), pictures, a short review and a quote for each place, plus a wishlist, rankings and statistics.
   Works completely offline. The app asks for no permissions and has no internet access.
   Languages: Supports english and german but you can add your own language in settings.
@@ -15,5 +14,5 @@ Description:
 SourceCode: https://github.com/badyherz/SimpleAndroid/TravelLogCompanion
 IssueTracker: https://github.com/badyherz/SimpleAndroid/issues
 
- AllowedAPKSigningKeys:
-   - bb7ca24e110aff47f2bc3ac34c055f6e0e1fc4f1fd0022826e98509e1ba6e6b5
+AllowedAPKSigningKeys:
+  - bb7ca24e110aff47f2bc3ac34c055f6e0e1fc4f1fd0022826e98509e1ba6e6b5

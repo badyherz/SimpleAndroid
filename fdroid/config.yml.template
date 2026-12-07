@@ -1,0 +1,22 @@
+# ============================================================
+# SimpleAndroid - F-Droid Repository Configuration
+# ============================================================
+
+repo_url: "https://badyherz.github.io/SimpleAndroid/fdroid/repo"
+
+repo_name: "SimpleAndroid"
+
+repo_description: >-
+  Official third-party F-Droid repository for SimpleAndroid applications.
+  Small android apps with specific usecases. Welcome to the cat-paradise.
+
+repo_icon: "simpleandroid.png"
+
+# Disableling archive
+archive_older: 0
+
+repo_keyalias: nova-blade-stealth
+keystore: keystore.p12
+keystorepass: {env: FDROID_KEYSTOREPASS}
+keypass: {env: FDROID_KEYPASS}
+keydname: CN=nova-blade-stealth, OU=F-Droid
