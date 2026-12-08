@@ -13,7 +13,7 @@ Description: |
   Needs internet access (it is a browser) and starts a notification-only service while it sends a video to a Cast device.
   Bookmarks, folders, history and settings are stored in the app's private storage and are included in Android's backup. Uninstalling the app deletes them.
 
-# WebSite: https://badyherz.github.io/SimpleAndroid/
+WebSite: https://badyherz.github.io/SimpleAndroid/
 SourceCode: https://github.com/badyherz/SimpleAndroid/StreamBrowser
 IssueTracker: https://github.com/badyherz/SimpleAndroid/issues
 

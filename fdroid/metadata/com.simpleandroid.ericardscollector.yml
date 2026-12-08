@@ -10,7 +10,7 @@ Description: |
   Works completely offline. The app asks for no permissions and has no internet access.
   The app contains no ERICards database. Open **Settings > Update Database...** (or tap *Load Database...* on the first screen) and choose a database file. A pre-compiled file can be found on my GitHub.
 
-# WebSite: https://badyherz.github.io/SimpleAndroid/
+WebSite: https://badyherz.github.io/SimpleAndroid/
 SourceCode: https://github.com/badyherz/SimpleAndroid/ERICards_Collector
 IssueTracker: https://github.com/badyherz/SimpleAndroid/issues
 

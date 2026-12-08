@@ -10,7 +10,7 @@ Description: |
   Works completely offline. The app asks for no permissions and has no internet access.
   Languages: Supports english and german but you can add your own language in settings.
 
-# WebSite: https://badyherz.github.io/SimpleAndroid/
+WebSite: https://badyherz.github.io/SimpleAndroid/
 SourceCode: https://github.com/badyherz/SimpleAndroid/TravelLogCompanion
 IssueTracker: https://github.com/badyherz/SimpleAndroid/issues
 

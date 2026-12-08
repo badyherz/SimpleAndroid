@@ -1,0 +1,80 @@
+:root {
+  color-scheme: dark;
+  --bg: #10131a;
+  --panel: #1a202b;
+  --text: #f3f5f8;
+  --muted: #aab4c3;
+  --accent: #B5DC6E;
+  --accentdark: #85A44E;
+  --accentlight: #CBEA93;
+  --contrast: #E57E7E;
+  --border: #303a49;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 16px/1.6 system-ui, sans-serif;
+}
+
+a { color: var(--accentlight); }
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.2rem max(5vw, 1.25rem);
+  border-bottom: 1px solid var(--border);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  color: var(--text);
+  text-decoration: none;
+  font-weight: 700;
+}
+
+.brand img { width: 42px; height: 42px; object-fit: contain; }
+nav { display: flex; gap: 1.25rem; }
+nav a { text-decoration: none; }
+
+main { width: min(100% - 2rem, 960px); margin: 0 auto; }
+.hero { padding: clamp(4rem, 10vw, 8rem) 0 4rem; }
+.eyebrow { color: var(--accentdark); letter-spacing: .14em; font-size: .75rem; font-weight: 700; }
+.eyecrow { display: block; color: var(--accent); }
+.versiontag { color: var(--contrast); }
+h1 { font-size: clamp(3rem, 9vw, 6rem); line-height: .98; margin: .5rem 0 1.5rem; }
+.hero > p:not(.eyebrow):not(.repo-url) { color: var(--muted); max-width: 38rem; }
+
+.button {
+  display: inline-block;
+  margin-top: 1rem;
+  padding: .8rem 1.15rem;
+  border-radius: .7rem;
+  background: var(--accentlight);
+  color: #102019;
+  text-decoration: none;
+  font-weight: 700;
+}
+
+.repo-url { color: var(--muted); overflow-wrap: anywhere; font-size: .85rem; }
+.qr { display: block; width: 150px; height: 150px; margin-top: 1.5rem; background: white; padding: .5rem; border-radius: .5rem; }
+.apps { padding: 2rem 0 5rem; }
+.apps h2 { font-size: 2rem; }
+.app-card { position: relative; width: 100%; max-width: 600px; background: var(--panel); border: 1px solid var(--border);
+ border-radius: 1rem; padding: 1.5rem; margin: 1rem 0; }
+.app-card p { color: var(--muted); }
+.app-card t { color: var(--contrast); }
+.app-card-icon {position: absolute; top: 16px; right: 16px; width: 60px; height: 60px; object-fit: contain;}
+footer { border-top: 1px solid var(--border); padding: 2rem 5vw; color: var(--muted); font-size: .85rem; }
+
+@media (max-width: 540px) {
+  .topbar { align-items: flex-start; flex-direction: column; }
+  nav { flex-wrap: wrap; }
+}
