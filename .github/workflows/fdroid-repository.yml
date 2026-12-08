@@ -242,18 +242,39 @@ jobs:
         working-directory: fdroid
         run: fdroid update
 
-      - name: Check generated repository
+            - name: Check generated repository
         working-directory: fdroid
         shell: bash
         run: |
           set -euo pipefail
-          test -s repo/index-v2.jar
-          test -s repo/index-v2.json
-          test -s repo/icons/simpleandroid.png
+
+          echo "Generated repository files:"
+          find repo -maxdepth 2 -type f -printf '%P (%s bytes)\n' | sort
+
+          echo ""
+          echo "Checking required repository files..."
+
+          for file in \
+            repo/index-v1.jar \
+            repo/index-v2.json \
+            repo/entry.json \
+            repo/entry.jar \
+            repo/icons/simpleandroid.png
+          do
+            if [[ ! -s "$file" ]]; then
+              echo "::error::Required repository file missing or empty: $file"
+              exit 1
+            fi
+
+            echo "OK: $file"
+          done
+
+          echo ""
           echo "Prepared APK files:"
           find repo -maxdepth 1 -type f -name '*.apk' -printf '%f\n' | sort
-          echo "Generated repository files:"
-          find repo -maxdepth 2 -type f -printf '%P\n' | sort
+
+          echo ""
+          echo "Repository validation successful!"
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
