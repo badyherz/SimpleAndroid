@@ -242,7 +242,7 @@ jobs:
         working-directory: fdroid
         run: fdroid update
 
-            - name: Check generated repository
+      - name: Check generated repository
         working-directory: fdroid
         shell: bash
         run: |
