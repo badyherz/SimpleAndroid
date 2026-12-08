@@ -14,7 +14,7 @@ Description: |
   Bookmarks, folders, history and settings are stored in the app's private storage and are included in Android's backup. Uninstalling the app deletes them.
 
 WebSite: https://badyherz.github.io/SimpleAndroid/
-SourceCode: https://github.com/badyherz/SimpleAndroid/StreamBrowser
+SourceCode: https://github.com/badyherz/SimpleAndroid/tree/main/StreamBrowser
 IssueTracker: https://github.com/badyherz/SimpleAndroid/issues
 
 AllowedAPKSigningKeys:

@@ -11,7 +11,7 @@ Description: |
   The app contains no ERICards database. Open **Settings > Update Database...** (or tap *Load Database...* on the first screen) and choose a database file. A pre-compiled file can be found on my GitHub.
 
 WebSite: https://badyherz.github.io/SimpleAndroid/
-SourceCode: https://github.com/badyherz/SimpleAndroid/ERICards_Collector
+SourceCode: https://github.com/badyherz/SimpleAndroid/tree/main/ERICards_Collector
 IssueTracker: https://github.com/badyherz/SimpleAndroid/issues
 
 AllowedAPKSigningKeys:

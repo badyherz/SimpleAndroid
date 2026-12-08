@@ -1,9 +1,10 @@
 :root {
   color-scheme: dark;
-  --bg: #10131a;
-  --panel: #1a202b;
+  --bg: #0B0D08;
+  --panel: #616657;
   --text: #f3f5f8;
   --muted: #aab4c3;
+  --mutedlight: #CED0D3;
   --accent: #B5DC6E;
   --accentdark: #85A44E;
   --accentlight: #CBEA93;
@@ -63,16 +64,36 @@ h1 { font-size: clamp(3rem, 9vw, 6rem); line-height: .98; margin: .5rem 0 1.5rem
   font-weight: 700;
 }
 
+.repo-box {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: .75rem;
+
+    width: fit-content;
+    max-width: 100%;
+
+    padding: 1.25rem;
+    margin-top: 1.5rem;
+
+    border: 2px solid var(--accentdark);
+    border-radius: 1rem;
+    background: transparent; }
+.repo-box .button { margin-top: 0; }
+.repo-box .repo-url { margin: 0; }
+.repo-box .qr { margin-top: 0; }
+
 .repo-url { color: var(--muted); overflow-wrap: anywhere; font-size: .85rem; }
 .qr { display: block; width: 150px; height: 150px; margin-top: 1.5rem; background: white; padding: .5rem; border-radius: .5rem; }
 .apps { padding: 2rem 0 5rem; }
 .apps h2 { font-size: 2rem; }
 .app-card { position: relative; width: 100%; max-width: 600px; background: var(--panel); border: 1px solid var(--border);
  border-radius: 1rem; padding: 1.5rem; margin: 1rem 0; }
-.app-card p { color: var(--muted); }
+.app-card p { color: var(--mutedlight); }
 .app-card t { color: var(--contrast); }
 .app-card-icon {position: absolute; top: 16px; right: 16px; width: 60px; height: 60px; object-fit: contain;}
 footer { border-top: 1px solid var(--border); padding: 2rem 5vw; color: var(--muted); font-size: .85rem; }
+.version { color: var(--accentdark); }
 
 @media (max-width: 540px) {
   .topbar { align-items: flex-start; flex-direction: column; }

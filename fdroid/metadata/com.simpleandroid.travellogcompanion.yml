@@ -11,7 +11,7 @@ Description: |
   Languages: Supports english and german but you can add your own language in settings.
 
 WebSite: https://badyherz.github.io/SimpleAndroid/
-SourceCode: https://github.com/badyherz/SimpleAndroid/TravelLogCompanion
+SourceCode: https://github.com/badyherz/SimpleAndroid/tree/main/TravelLogCompanion
 IssueTracker: https://github.com/badyherz/SimpleAndroid/issues
 
 AllowedAPKSigningKeys:
